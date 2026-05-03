@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Search Filter</title>
+ 
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+ 
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+  <div class="card">
+ 
+    <!-- Header -->
+    <div class="header">
+      <p class="eyebrow">Live Filter</p>
+      <h1>Search Anything</h1>
+    </div>
+ 
+    <!-- Search input wrapper -->
+    <div class="search-wrapper">
+      <!--
+        id="searchInput" — JS listens to every keystroke here.
+        autocomplete="off" — prevents browser dropdown from overlapping.
+      -->
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Type to filter…"
+        autocomplete="off"
+        aria-label="Search items"
+      />
+      <!-- Live counter: shows how many items are visible -->
+      <span class="count-badge" id="countBadge">20</span>
+    </div>
+ 
+    <!-- The list of items -->
+    <!--
+      Each <li> has a data-name attribute that JS uses for matching.
+      The visible label text inside can include HTML highlight spans
+      that are injected dynamically by JavaScript.
+    -->
+    <ul id="itemList" aria-live="polite">
+      <li class="list-item" data-name="Apple">        <span class="item-icon">🍎</span><span class="item-label">Apple</span></li>
+      <li class="list-item" data-name="Mango">        <span class="item-icon">🥭</span><span class="item-label">Mango</span></li>
+      <li class="list-item" data-name="Banana">       <span class="item-icon">🍌</span><span class="item-label">Banana</span></li>
+      <li class="list-item" data-name="Strawberry">   <span class="item-icon">🍓</span><span class="item-label">Strawberry</span></li>
+      <li class="list-item" data-name="Grapes">       <span class="item-icon">🍇</span><span class="item-label">Grapes</span></li>
+      <li class="list-item" data-name="Pineapple">    <span class="item-icon">🍍</span><span class="item-label">Pineapple</span></li>
+      <li class="list-item" data-name="Watermelon">   <span class="item-icon">🍉</span><span class="item-label">Watermelon</span></li>
+      <li class="list-item" data-name="Kiwi">         <span class="item-icon">🥝</span><span class="item-label">Kiwi</span></li>
+      <li class="list-item" data-name="Peach">        <span class="item-icon">🍑</span><span class="item-label">Peach</span></li>
+      <li class="list-item" data-name="Cherry">       <span class="item-icon">🍒</span><span class="item-label">Cherry</span></li>
+      <li class="list-item" data-name="Lemon">        <span class="item-icon">🍋</span><span class="item-label">Lemon</span></li>
+      <li class="list-item" data-name="Orange">       <span class="item-icon">🍊</span><span class="item-label">Orange</span></li>
+      <li class="list-item" data-name="Blueberry">    <span class="item-icon">🫐</span><span class="item-label">Blueberry</span></li>
+      <li class="list-item" data-name="Papaya">       <span class="item-icon">🍈</span><span class="item-label">Papaya</span></li>
+      <li class="list-item" data-name="Coconut">      <span class="item-icon">🥥</span><span class="item-label">Coconut</span></li>
+      <li class="list-item" data-name="Avocado">      <span class="item-icon">🥑</span><span class="item-label">Avocado</span></li>
+      <li class="list-item" data-name="Pomegranate">  <span class="item-icon">❤️</span><span class="item-label">Pomegranate</span></li>
+      <li class="list-item" data-name="Pear">         <span class="item-icon">🍐</span><span class="item-label">Pear</span></li>
+      <li class="list-item" data-name="Guava">        <span class="item-icon">🍃</span><span class="item-label">Guava</span></li>
+      <li class="list-item" data-name="Lychee">       <span class="item-icon">🌸</span><span class="item-label">Lychee</span></li>
+    </ul>
+ 
+    <!-- "No results" message — shown/hidden by JS -->
+    <div id="noResults" role="status">
+      <div class="no-results-icon">🔍</div>
+      <p>No results for <span id="noResultsQuery"></span></p>
+    </div>
+ 
+    <!-- Footer hint -->
+    <p class="hint">20 fruits · case-insensitive search · matched text highlighted</p>
+ 
+  </div>
+ 
+  <!-- Link to external JavaScript file (placed at bottom so HTML loads first) -->
+  <script src="script.js"></script>
+ 
+</body>
+</html>

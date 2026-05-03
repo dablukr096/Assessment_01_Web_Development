@@ -1,0 +1,271 @@
+/* ============================================================
+   style.css — All styling for the Live Search Filter project
+   ============================================================ */
+
+
+/* ── 1. CSS Variables (design tokens) ───────────────────────────────
+   Change these to restyle the entire app in one place.
+   ────────────────────────────────────────────────────────────────── */
+:root {
+  --bg:         #0d0d0d;           /* page background */
+  --surface:    #161616;           /* card background */
+  --card:       #1e1e1e;           /* list item background */
+  --border:     #2a2a2a;           /* border color */
+  --accent:     #e8ff5a;           /* electric lime — main accent */
+  --accent-dim: rgba(232,255,90,0.12); /* translucent accent for glows */
+  --text:       #f0ede6;           /* primary text */
+  --muted:      #6b6b6b;           /* secondary / placeholder text */
+  --danger:     #ff6b6b;           /* "no results" query color */
+  --radius:     14px;              /* rounded corners */
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1); /* smooth easing */
+}
+
+
+/* ── 2. Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+
+  /* Center the card both horizontally and vertically */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+
+  /* Subtle noise texture overlay for visual depth */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+
+/* ── 3. Main Card ────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 520px;
+  padding: 40px 36px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+
+  /* Card slides up and fades in when the page loads */
+  animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ── 4. Header ───────────────────────────────────────────────────── */
+.header {
+  margin-bottom: 28px;
+}
+
+/* Small label above the main title */
+.header .eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+/* Main heading using the serif display font */
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+
+/* ── 5. Search Input Wrapper ─────────────────────────────────────── */
+.search-wrapper {
+  position: relative;   /* needed so child elements can be positioned inside */
+  margin-bottom: 24px;
+}
+
+/* Magnifier icon drawn with a CSS pseudo-element — no extra HTML needed */
+.search-wrapper::before {
+  content: "⌕";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: var(--muted);
+  pointer-events: none;   /* clicks pass through to the input below */
+  transition: color var(--transition);
+}
+
+/* When the input is focused, the icon turns accent color */
+.search-wrapper:focus-within::before {
+  color: var(--accent);
+}
+
+/* The actual search <input> */
+#searchInput {
+  width: 100%;
+  padding: 14px 18px 14px 46px;   /* left padding makes room for the icon */
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Focus ring — lime border + soft glow */
+#searchInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+#searchInput::placeholder {
+  color: var(--muted);
+}
+
+/* Live count badge — sits inside the input on the right */
+.count-badge {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  transition: opacity var(--transition);
+}
+
+
+/* ── 6. Item List ────────────────────────────────────────────────── */
+#itemList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Each individual list item */
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: default;
+
+  /* Smooth transitions for background, border, and movement */
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    opacity var(--transition);
+
+  /* Slide-in animation (delay is set per-item by JS for stagger effect) */
+  animation: itemIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes itemIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Hover effect — slides right and highlights border */
+.list-item:hover {
+  background: #252525;
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+/* Emoji / icon circle on the left of each item */
+.item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;   /* prevents icon from shrinking on small screens */
+}
+
+/* The fruit name label */
+.item-label {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Highlighted matched characters — injected as <span> by JavaScript */
+.highlight {
+  background: var(--accent);
+  color: #000;
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 700;
+}
+
+
+/* ── 7. Hidden State ─────────────────────────────────────────────── */
+/* Items that don't match the search query are removed from layout */
+.list-item.hidden {
+  display: none;
+}
+
+
+/* ── 8. "No Results" Message ─────────────────────────────────────── */
+#noResults {
+  display: none;         /* hidden by default — JS shows it when needed */
+  text-align: center;
+  padding: 32px 0 8px;
+  color: var(--muted);
+  animation: fadeIn 0.25s ease both;
+}
+
+#noResults .no-results-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+#noResults p {
+  font-size: 15px;
+}
+
+/* The actual search term is highlighted in red */
+#noResults span {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ── 9. Footer Hint ──────────────────────────────────────────────── */
+.hint {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
